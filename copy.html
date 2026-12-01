@@ -30,17 +30,30 @@
 // The item travels in the URL fragment (#v1.<base64url raw-deflate JSON>), which browsers never send to the server.
 // This page reads it locally only to show the name, and hands the same fragment to the app.
 (function () {
-  var zh = /^zh/i.test(navigator.language || "");
-  var text = {
-    heading: "有人傳了一個項目給你",
-    intro: "加入小事記得後就是你自己的一份，之後怎麼改都不會影響對方。",
-    broken: "這個連結好像不完整，請對方再傳一次。",
-    open: "用小事記得開啟",
-    soon: "小事記得是 iPhone app，即將在 App Store 上架。"
+  var lang = (navigator.language || "").toLowerCase();
+  var texts = {
+    zh: {
+      title: "小事記得：有人傳了一個項目給你", html: "zh-Hant", sep: "：",
+      heading: "有人傳了一個項目給你",
+      intro: "加入小事記得後就是你自己的一份，之後怎麼改都不會影響對方。",
+      broken: "這個連結好像不完整，請對方再傳一次。",
+      open: "用小事記得開啟",
+      soon: "小事記得是 iPhone app，即將在 App Store 上架。"
+    },
+    ja: {
+      title: "ことキープ：アイテムが届きました", html: "ja", sep: "：",
+      heading: "アイテムが届きました",
+      intro: "ことキープに追加するとあなた専用のコピーになり、変更しても相手には影響しません。",
+      broken: "このリンクは途中で切れているようです。もう一度送ってもらってください。",
+      open: "ことキープで開く",
+      soon: "ことキープは iPhone アプリで、まもなく App Store に登場します。"
+    }
   };
-  if (zh) {
-    document.documentElement.lang = "zh-Hant";
-    document.title = "小事記得：有人傳了一個項目給你";
+  var text = lang.indexOf("zh") === 0 ? texts.zh : lang.indexOf("ja") === 0 ? texts.ja : null;
+  var sep = text ? text.sep : ": ";
+  if (text) {
+    document.documentElement.lang = text.html;
+    document.title = text.title;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = text[el.dataset.t]; });
   }
   var fragment = location.hash.slice(1);
@@ -58,10 +71,13 @@
     if (typeof item.t !== "string") return;
     document.getElementById("item-title").textContent = item.t;
     var list = document.getElementById("item-rows");
+    var shown = 0;
     (item.l || []).forEach(function (section) {
-      (section.rows || []).slice(0, 20).forEach(function (row) {
+      (section.rows || []).forEach(function (row) {
+        if (shown >= 20 || typeof row !== "string") return;
+        shown += 1;
         var li = document.createElement("li");
-        li.textContent = (section.name ? section.name + "：" : "") + row;
+        li.textContent = (typeof section.name === "string" ? section.name + sep : "") + row;
         list.appendChild(li);
       });
     });
