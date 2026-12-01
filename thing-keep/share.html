@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ThingKeep: someone sent you an item</title>
+<title>ThingKeep: someone shared an item with you</title>
 <meta name="description" content="Someone sent you an item for ThingKeep.">
-<meta property="og:title" content="ThingKeep: someone sent you an item">
+<meta property="og:title" content="ThingKeep: someone shared an item with you">
 <meta property="og:description" content="Open the link on iPhone to add it to ThingKeep.">
 <meta property="og:image" content="https://mochicubby.com/thing-keep/img/bunny-share.png">
 <meta name="robots" content="noindex">
@@ -59,6 +59,10 @@
   ul.rows li::before {
     content: ""; flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--line);
   }
+  ul.facts { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.facts li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+  ul.facts li:first-child { border-top: 0; }
+  ul.facts li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
   .more { color: var(--text2); font-size: 14px; margin: 8px 0 0; }
   .button {
     display: block; text-align: center; background: var(--accent); color: var(--on-accent); font-weight: 800;
@@ -82,7 +86,7 @@
 
   <div class="hero">
     <img src="/thing-keep/img/bunny-share.png" width="400" height="380" alt="">
-    <h1 data-t="heading">Someone sent you an item</h1>
+    <h1 data-t="heading">Someone shared an item with you</h1>
     <p class="sub" data-t="intro">Add it to ThingKeep and it becomes your own copy. Changes you make won’t affect the sender.</p>
   </div>
 
@@ -116,9 +120,9 @@
       more: function (n) { return "and " + n + " more"; }
     },
     zh: {
-      title: "小事記得：有人傳了一個項目給你", html: "zh-Hant",
+      title: "小事記得：有人分享了一個項目給你", html: "zh-Hant",
       app: "小事記得",
-      heading: "有人傳了一個項目給你",
+      heading: "有人分享了一個項目給你",
       intro: "加到小事記得後就是你自己的一份，之後怎麼改都不會影響對方。",
       brokenTitle: "這個連結好像不完整",
       broken: "請對方再傳一次連結。",
@@ -129,9 +133,9 @@
       more: function (n) { return "還有 " + n + " 項"; }
     },
     ja: {
-      title: "ことキープ：アイテムが届きました", html: "ja",
+      title: "ことキープ：アイテムが共有されました", html: "ja",
       app: "ことキープ",
-      heading: "アイテムが届きました",
+      heading: "アイテムが共有されました",
       intro: "ことキープに追加するとあなた専用のコピーになり、変更しても相手には影響しません。",
       brokenTitle: "このリンクは途中で切れているようです",
       broken: "もう一度リンクを送ってもらってください。",
@@ -149,6 +153,147 @@
     document.querySelectorAll("[data-t]").forEach(function (el) {
       if (typeof text[el.dataset.t] === "string") el.textContent = text[el.dataset.t];
     });
+  }
+
+  var L = {
+    en: {
+      every: function (n) { return "Every " + n + " day" + (n === 1 ? "" : "s"); },
+      everyRound: function (n) { return "Every " + n + " day" + (n === 1 ? "" : "s") + " per round"; },
+      rounds: function (n) { return n + " rounds in all"; },
+      tracksTime: "Tracks how long each round lasts",
+      monthly: function (d) { return "On day " + d + " of every month"; },
+      weekly: function (w) { return "Every " + w; },
+      afterDone: function (n) { return n + " day" + (n === 1 ? "" : "s") + " after the last time"; },
+      weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], join: ", ",
+      pay: function (when, amount) { return when + ": " + amount; },
+      periods: function (n) { return n + " payments in all"; },
+      goal: function (a) { return "Goal: " + a; },
+      by: function (d) { return "By " + d; },
+      reset: function (r) { return "Resets: " + r; },
+      due: function (d) { return "Due " + d; },
+      amount: function (c) { return "Records amounts (" + c + ")"; },
+      count: "Records each time",
+      habit: function (dir, n, unit, period) { return (dir === "atMost" ? "At most " : "At least ") + n + " " + unit + " a " + period; },
+      periodsName: { day: "day", week: "week", month: "month" }, scheduledPeriod: "scheduled day",
+      units: { times: "times", cups: "cups", milliliters: "ml", kilocalories: "kcal", books: "books", steps: "steps", sessions: "sessions" },
+      on: function (r) { return "On " + r; },
+      pack: function (n) { return "A pack of " + n; }
+    },
+    zh: {
+      every: function (n) { return "每 " + n + " 天"; },
+      everyRound: function (n) { return "每 " + n + " 天換一次"; },
+      rounds: function (n) { return "共 " + n + " 次"; },
+      tracksTime: "記錄每一次用了多久",
+      monthly: function (d) { return "每月 " + d + " 日"; },
+      weekly: function (w) { return "每週" + w; },
+      afterDone: function (n) { return "做完後 " + n + " 天"; },
+      weekdays: ["日", "一", "二", "三", "四", "五", "六"], join: "、",
+      pay: function (when, amount) { return when + "繳 " + amount; },
+      periods: function (n) { return "共 " + n + " 期"; },
+      goal: function (a) { return "目標 " + a; },
+      by: function (d) { return "目標日 " + d; },
+      reset: function (r) { return "自動重置：" + r; },
+      due: function (d) { return "期限 " + d; },
+      amount: function (c) { return "記錄金額（" + c + "）"; },
+      count: "記錄每一次",
+      habit: function (dir, n, unit, period) { return "每" + period + (dir === "atMost" ? "最多 " : "至少 ") + n + " " + unit; },
+      periodsName: { day: "天", week: "週", month: "月" }, scheduledPeriod: "次",
+      units: { times: "次", cups: "杯", milliliters: "毫升", kilocalories: "大卡", books: "本", steps: "步", sessions: "堂" },
+      on: function (r) { return "排程：" + r; },
+      pack: function (n) { return "堂數 " + n + " 堂"; }
+    },
+    ja: {
+      every: function (n) { return n + "日ごと"; },
+      everyRound: function (n) { return n + "日ごとに交換"; },
+      rounds: function (n) { return "全 " + n + " 回"; },
+      tracksTime: "1回ごとの期間を記録",
+      monthly: function (d) { return "毎月 " + d + " 日"; },
+      weekly: function (w) { return "毎週" + w; },
+      afterDone: function (n) { return "前回から " + n + " 日後"; },
+      weekdays: ["日", "月", "火", "水", "木", "金", "土"], join: "・",
+      pay: function (when, amount) { return when + "に " + amount; },
+      periods: function (n) { return "全 " + n + " 回払い"; },
+      goal: function (a) { return "目標 " + a; },
+      by: function (d) { return "目標日 " + d; },
+      reset: function (r) { return "自動リセット：" + r; },
+      due: function (d) { return "期限 " + d; },
+      amount: function (c) { return "金額を記録（" + c + "）"; },
+      count: "毎回を記録",
+      habit: function (dir, n, unit, period) { return period + (dir === "atMost" ? "最大 " : "最低 ") + n + " " + unit; },
+      periodsName: { day: "1日", week: "1週間", month: "1か月" }, scheduledPeriod: "1回につき",
+      units: { times: "回", cups: "杯", milliliters: "ml", kilocalories: "kcal", books: "冊", steps: "歩", sessions: "回" },
+      on: function (r) { return "スケジュール：" + r; },
+      pack: function (n) { return "回数券 " + n + " 回"; }
+    }
+  };
+  var locale = text === texts.zh ? "zh-TW" : text === texts.ja ? "ja-JP" : "en-US";
+  var t = text === texts.zh ? L.zh : text === texts.ja ? L.ja : L.en;
+  // Dates are seconds since 2001-01-01 (Swift's default JSON date).
+  function date(v, withTime) {
+    if (typeof v !== "number") return null;
+    var d = new Date((978307200 + v) * 1000);
+    var o = { year: "numeric", month: "numeric", day: "numeric" };
+    if (withTime) { o.hour = "numeric"; o.minute = "2-digit"; }
+    return d.toLocaleString(locale, o);
+  }
+  function money(m) {
+    if (!m || typeof m.minorUnits !== "number" || typeof m.currencyCode !== "string") return null;
+    try {
+      var f = new Intl.NumberFormat(locale, { style: "currency", currency: m.currencyCode });
+      var digits = f.resolvedOptions().maximumFractionDigits;
+      var value = m.minorUnits / Math.pow(10, digits);
+      if (value === Math.round(value)) {
+        f = new Intl.NumberFormat(locale, { style: "currency", currency: m.currencyCode, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+      return f.format(value);
+    } catch (e) { return null; }
+  }
+  function schedule(r) {
+    if (!r || typeof r.type !== "string") return null;
+    switch (r.type) {
+      case "everyNDays": return t.every(r.interval);
+      case "weekly": return t.weekly((r.weekdays || []).map(function (w) { return t.weekdays[(w - 1) % 7]; }).join(t.join));
+      case "monthly": return t.monthly(r.day);
+      case "daysAfterLastDone": return t.afterDone(r.interval);
+    }
+    return null;
+  }
+  function facts(k) {
+    var c = (k && k.config) || {}, out = [];
+    function add(v) { if (v) out.push(v); }
+    switch (k && k.kind) {
+      case "duration":
+        add(typeof c.targetDays === "number" ? t.everyRound(c.targetDays) : t.tracksTime);
+        if (c.cycleLimit && c.cycleLimit.type === "count") add(t.rounds(c.cycleLimit.value));
+        break;
+      case "progress":
+        if (c.mode === "savings") {
+          add(money(c.targetAmount) && t.goal(money(c.targetAmount)));
+          add(date(c.targetDate) && t.by(date(c.targetDate)));
+        } else {
+          var when = schedule(c.dueSchedule), amount = money(c.amountPerPeriod);
+          if (when && amount) add(t.pay(when, amount));
+          if (typeof c.totalPeriods === "number") add(t.periods(c.totalPeriods));
+        }
+        break;
+      case "checklist":
+        add(schedule(c.resetSchedule) && t.reset(schedule(c.resetSchedule)));
+        add(date(c.dueAt, true) && t.due(date(c.dueAt, true)));
+        break;
+      case "log":
+        add(c.tracksAmount && c.currencyCode ? t.amount(c.currencyCode) : t.count);
+        break;
+      case "habit":
+        var g = c.goal || {};
+        if (typeof g.target === "number" && g.unit) {
+          var unit = g.unit.type === "custom" ? String(g.unit.label || "") : (t.units[g.unit.type] || "");
+          add(t.habit(g.direction, g.target, unit, g.schedule ? t.scheduledPeriod : (t.periodsName[g.period] || "")));
+        }
+        add(schedule(g.schedule) && t.on(schedule(g.schedule)));
+        if (g.quota && typeof g.quota.total === "number") add(t.pack(g.quota.total));
+        break;
+    }
+    return out;
   }
   var fragment = location.hash.slice(1);
   if (!/^v1\.[A-Za-z0-9_-]+$/.test(fragment)) { document.getElementById("broken").hidden = false; return; }
@@ -168,6 +313,17 @@
     var chip = document.getElementById("item-kind");
     if (kind) chip.textContent = kind; else chip.hidden = true;
     var box = document.getElementById("item-rows");
+    var lines = facts(item.k);
+    if (lines.length) {
+      var factList = document.createElement("ul");
+      factList.className = "facts";
+      lines.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        factList.appendChild(li);
+      });
+      box.appendChild(factList);
+    }
     var limit = 12, shown = 0, total = 0;
     (item.l || []).forEach(function (section) {
       var rows = (section.rows || []).filter(function (row) { return typeof row === "string"; });
