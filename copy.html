@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThingKeep: someone sent you an item</title>
+<meta name="description" content="Someone sent you an item for ThingKeep.">
+<meta property="og:title" content="ThingKeep: someone sent you an item">
+<meta property="og:description" content="Open the link on iPhone to add it to ThingKeep.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .card{border:1px solid #ddd;border-radius:16px;padding:16px 20px;margin:20px 0}
+  .title{font-size:1.4em;font-weight:700;margin:4px 0}
+  .rows{margin:8px 0 0;padding-left:1.2em}
+  .open{display:inline-block;background:#5b5bd6;color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none}
+  [hidden]{display:none}
+</style>
+</head>
+<body><main>
+<h1 data-t="heading">Someone sent you an item</h1>
+<p data-t="intro">It becomes your own copy in ThingKeep. Changing it won’t affect the sender.</p>
+<div class="card" id="preview" hidden>
+  <div class="title" id="item-title"></div>
+  <ul class="rows" id="item-rows"></ul>
+</div>
+<p id="broken" hidden data-t="broken">This link looks incomplete. Ask for the link again.</p>
+<p id="actions" hidden><a class="open" id="open-app" href="#" data-t="open">Open in ThingKeep</a></p>
+<p data-t="soon">ThingKeep is an iPhone app coming soon to the App Store.</p>
+<p class="muted"><a href="/">Mochi Cubby</a></p>
+</main>
+<script>
+// The item travels in the URL fragment (#v1.<base64url raw-deflate JSON>), which browsers never send to the server.
+// This page reads it locally only to show the name, and hands the same fragment to the app.
+(function () {
+  var zh = /^zh/i.test(navigator.language || "");
+  var text = {
+    heading: "有人傳了一個項目給你",
+    intro: "加入小事記得後就是你自己的一份，之後怎麼改都不會影響對方。",
+    broken: "這個連結好像不完整，請對方再傳一次。",
+    open: "用小事記得開啟",
+    soon: "小事記得是 iPhone app，即將在 App Store 上架。"
+  };
+  if (zh) {
+    document.documentElement.lang = "zh-Hant";
+    document.title = "小事記得：有人傳了一個項目給你";
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = text[el.dataset.t]; });
+  }
+  var fragment = location.hash.slice(1);
+  if (!/^v1\.[A-Za-z0-9_-]+$/.test(fragment)) { document.getElementById("broken").hidden = false; return; }
+  document.getElementById("open-app").href = "thingkeep://copy#" + fragment;
+  document.getElementById("actions").hidden = false;
+  if (!("DecompressionStream" in window)) return;
+  var b64 = fragment.slice(3).replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  var bytes;
+  try { bytes = Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); } catch (e) { return; }
+  var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  new Response(stream).text().then(function (json) {
+    var item = JSON.parse(json);
+    if (typeof item.t !== "string") return;
+    document.getElementById("item-title").textContent = item.t;
+    var list = document.getElementById("item-rows");
+    (item.l || []).forEach(function (section) {
+      (section.rows || []).slice(0, 20).forEach(function (row) {
+        var li = document.createElement("li");
+        li.textContent = (section.name ? section.name + "：" : "") + row;
+        list.appendChild(li);
+      });
+    });
+    document.getElementById("preview").hidden = false;
+  }).catch(function () {});
+})();
+</script>
+</body></html>
