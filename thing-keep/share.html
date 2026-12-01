@@ -58,7 +58,7 @@
   }
   var fragment = location.hash.slice(1);
   if (!/^v1\.[A-Za-z0-9_-]+$/.test(fragment)) { document.getElementById("broken").hidden = false; return; }
-  document.getElementById("open-app").href = "thingkeep://copy#" + fragment;
+  document.getElementById("open-app").href = "thingkeep://share#" + fragment;
   document.getElementById("actions").hidden = false;
   if (!("DecompressionStream" in window)) return;
   var b64 = fragment.slice(3).replace(/-/g, "+").replace(/_/g, "/");

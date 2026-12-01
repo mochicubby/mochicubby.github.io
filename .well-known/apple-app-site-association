@@ -4,7 +4,7 @@
       {
         "appIDs": ["86SUMH23AT.com.mochicubby.thingkeep"],
         "components": [
-          { "/": "/copy", "comment": "ThingKeep: open a copy of an item someone sent" }
+          { "/": "/thing-keep/share", "comment": "ThingKeep: open a copy of an item someone sent" }
         ]
       }
     ]
