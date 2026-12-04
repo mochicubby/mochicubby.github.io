@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThingKeep Privacy</title><link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="zh-Hant" href="/thing-keep/privacy">
+<style>.note{background:#fff1c2;color:#4d3b00;border-radius:6px;padding:2px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}</style></head>
+<body><main>
+<p class="muted"><a href="/thing-keep/privacy" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></p>
+<h1>Privacy Policy</h1>
+<p class="muted">Effective date: <span class="note">To be decided: release date</span></p>
+<p>This Privacy Policy describes how Mochi Cubby ("we", "us" or "our") handles information in connection with the ThingKeep mobile application, including its widgets (the "App"). By using the App, you acknowledge the practices described in this Policy. This Policy is provided in Traditional Chinese and English; if the two versions differ, the Traditional Chinese version prevails. The App is not offered in the European Economic Area, the United Kingdom or Switzerland.</p>
+
+<h2>1. Information Stored on Your Device</h2>
+<p>Content you create in the App, including items, item types, names, dates, amounts, checklists, icons and colors, records, notes and reminder settings, is stored locally on your device, together with your App settings such as appearance and quiet hours. Widgets display a summary that the App writes on the same device. Reminders are notifications scheduled locally on your device. We do not operate user accounts, and we do not receive, access or store this content, except as described in Section 4. Backups of your device, such as iCloud Backup or computer backups, may include this content and are handled by you and Apple under the settings of those services.</p>
+
+<h2>2. iCloud Sync</h2>
+<p>iCloud sync is available to all users and can be turned on or off at any time in the App. When it is on, the App uses Apple's CloudKit service to store your content in the private database of your iCloud account, so that you can restore it after reinstalling the App and keep it in sync across devices signed in to the same Apple Account. To notify your other devices of changes, Apple delivers sync notifications that do not contain your content.</p>
+<p>Content in your private iCloud database is stored in your own iCloud storage and is processed by Apple in accordance with the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. We cannot access, modify or export it. You may delete it at any time by choosing "Delete iCloud data" in the App, or by deleting the App's data from your iCloud storage in the Settings app on your device. Either way, the content on your device is kept, and items you started sharing stop being shared.</p>
+
+<h2>3. Sharing</h2>
+<p>If you subscribe to ThingKeep Pro, you may share an individual item with other people through Apple's CloudKit service. When an item is shared:</p>
+<ul>
+<li>all members can view and edit the item, its records and its notes, and the shared content is stored in the iCloud storage of the member who started sharing;</li>
+<li>members can see the name, animal avatar and color each member sets under "You in Shared Items" in the App (or, if none is set, an animal name assigned to their account), and which member added each record. The App itself does not show members your email address or phone number; participant details shown in Apple's sharing screens, which may include the name of your Apple Account, are determined by Apple under its policies;</li>
+<li>anyone who has the invitation link can open it and join as a member, so a forwarded link lets other people join. Share the link only with people you intend to invite; the member who started sharing can see every member and remove anyone;</li>
+<li>each member's reminder settings remain in that member's own data and are not shared; and</li>
+<li>the member who started sharing may remove members or stop sharing, and any other member may leave, at any time. Afterwards, the item is removed from the devices of the other members; however, content that members have already seen, or a copy that a member keeps using a feature of the App when sharing stops, cannot be withdrawn.</li>
+</ul>
+
+<h2>4. Voice Input</h2>
+<p>Voice input is a ThingKeep Pro feature that lets you add an item by speaking a sentence. It requires your permission to use the microphone and speech recognition.</p>
+<p><strong>4.1 Speech recognition.</strong> When you open the add screen or start voice input, the App obtains a one-time, short-lived connection credential from our server and connects to OpenAI's speech recognition service. Once you start speaking, your recording is streamed directly to OpenAI, which turns it into text as you speak. Each recording lasts up to 60 seconds. If the credential or the connection cannot be set up, that recording is converted to text on your device using Apple's on-device speech recognition, and the audio does not leave your device. If an established connection drops before any text appears, the recording is finished on your device, although part of it may already have reached OpenAI. If the connection drops after text appears, that recording ends with an error. We do not receive or store your recordings.</p>
+<p><strong>4.2 Information sent for parsing.</strong> To turn the sentence into a draft item, the App sends the following to our server: the recognized sentence (up to 200 characters); today's date; your time zone; the first day of your week; the App's language; your default currency; the signed transaction of your ThingKeep Pro subscription; and an App Attest key identifier and assertion. To obtain a speech recognition credential, only the App's language (as a recognition hint) and the last two items are sent. The App does not send your notes, your other items, your name, your email address or your Apple Account. The subscription transaction is signed by Apple and contains details such as the product, purchase and expiry dates, transaction identifiers and the App Store country or region; the server uses them only to verify your subscription and keeps none of them other than the original transaction identifier described in Section 4.4.</p>
+<p><strong>4.3 How it is processed.</strong> Our server verifies, using Apple's App Attest service, that the request comes from a genuine copy of the App, verifies your subscription, and sends the sentence and the date, time zone, week, language and currency information to Anthropic's Claude model, which returns a draft. The draft is shown in the App for you to review; nothing is saved until you confirm it. If the server cannot be reached, does not respond in time or your monthly allowance has been used, the App uses Apple's on-device model instead where your device supports it, and the sentence does not leave your device.</p>
+<p><strong>4.4 Information we retain.</strong> We do not log or store your recordings, the sentences you speak, your subscription transaction or the verification data. We retain only:</p>
+<ul>
+<li>the original transaction identifier of your Pro subscription, together with the minutes of cloud speech recognition and the number of cloud parses used in the current month, to enforce the monthly limits of 120 minutes of speech recognition and 1,000 parses per subscription. It is not stored with your recordings or sentences, and we cannot identify you from it;</li>
+<li>the identifier, public key and usage counter of the App Attest key generated for the App on your device, to verify later requests; and</li>
+<li>a short technical log of each request (the request path, the result and any error code), used to operate the service and fix problems, which does not contain your recordings, sentences, subscription transaction or keys.</li>
+</ul>
+<p><strong>4.5 Service providers.</strong> Our server runs on Cloudflare, which processes network information such as your IP address in order to deliver requests and protect the service from abuse. We have turned off Cloudflare's detailed request logs for this server. OpenAI processes your recordings, the recognized text and network information such as your IP address as our service provider, does not use them to train its models, and keeps them for up to 30 days to monitor for abuse. Anthropic processes the sentence and related information as our service provider under its commercial terms, does not use it to train its models, and deletes it within 30 days, except where retention is needed to enforce its usage policies or to comply with law. See the <a href="https://openai.com/policies/privacy-policy/">OpenAI Privacy Policy</a> and the <a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a>.</p>
+
+<h2>5. Advertising and Tracking</h2>
+<p>The free version of the App displays advertising provided by Google AdMob, a service of Google LLC. If you subscribe to ThingKeep Pro, the App does not request or display any ads.</p>
+<ul>
+<li><strong>Ad formats:</strong> native ads shown within lists and labeled as ads, and rewarded ads that you choose to watch (watching one unlocks the Review tab and history charts for 24 hours). Native ads are not shown during the first 24 hours after you first open the App.</li>
+<li><strong>Tracking permission:</strong> before the first ad appears in your lists, the App explains why and then asks once, through Apple's App Tracking Transparency framework, for permission to access the advertising identifier (IDFA). Ads shown before you answer, such as a rewarded ad you choose to watch on the first day, and ads shown after you decline are not personalized, and all features remain available. You can change this choice at any time under Settings &gt; Privacy &amp; Security &gt; Tracking on your device.</li>
+<li><strong>Information collected by Google:</strong> Google AdMob and its consent management tool may automatically collect device identifiers (including the advertising identifier where you allow it), your interactions with ads (such as ads shown and clicked), approximate location derived from your IP address, and diagnostics such as crash and performance data, to display ads (personalized where you allow it), measure ad performance and prevent fraud. The App does not request or collect precise location.</li>
+<li><strong>What we never share:</strong> the App does not give Google or any advertising or analytics service the names, checklist contents, amounts, notes or any other text you enter.</li>
+</ul>
+<p>Information collected by Google is processed and retained by Google in accordance with the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Further information is available at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>. Depending on where you live, Google's consent management tool may also ask for your choices.</p>
+<p>Apart from this advertising service, the App does not include third-party analytics or crash reporting tools, and except as described in this Section, we do not sell, rent or trade information. If you have chosen to share analytics with app developers in the Settings app on your device, Apple may provide us with crash reports and performance data that do not identify you. You can change this choice under Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements.</p>
+
+<h2>6. In-App Purchases</h2>
+<p>ThingKeep Pro is offered as a monthly or yearly auto-renewable subscription. Purchases, subscription renewals, cancellations and refunds are processed by Apple through the App Store, in accordance with the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. We do not receive or store your payment information, such as card details. The App checks your subscription status with Apple on your device to decide whether to show ads and unlock Pro features. Your subscription transaction is sent to our server only when you use voice input, as described in Section 4.</p>
+
+<h2>7. How We Use Information</h2>
+<p>Information described in Section 4 is used only to provide voice input, to verify your subscription, to enforce the monthly limits, and to protect the service from fraud and abuse. We do not use it for advertising, profiling or marketing. Information described in Section 5 is used to display ads, measure ad performance and prevent ad fraud.</p>
+
+<h2>8. Retention and Deletion</h2>
+<ul>
+<li>Content on your device is deleted when you delete it in the App or delete the App. The App Attest key identifier used for voice input is stored in your device's keychain and, by design of iOS, may remain on your device after the App is deleted.</li>
+<li>Content in iCloud can be deleted as described in Section 2.</li>
+<li>Your recordings and the sentences sent for parsing are not retained by us; OpenAI and Anthropic retain them as described in Section 4.5.</li>
+<li>The subscription identifier, monthly allowances and App Attest key information are deleted automatically after 12 consecutive months without use. You may also ask us to delete them earlier.</li>
+<li>Advertising information collected by Google is retained under Google's policies. You can reset or limit access to the advertising identifier in the Settings app on your device.</li>
+</ul>
+
+<h2>9. Your Rights</h2>
+<p>Depending on where you live, you may have the right to request access to, a copy of, correction of or deletion of your personal information, to object to or restrict its processing, to opt out of the sale or sharing of personal information for targeted advertising, and to lodge a complaint with a data protection authority. You can limit ad tracking at any time by declining tracking permission as described in Section 5. Because we do not operate user accounts, we may need you to provide information that allows us to locate the relevant records. To make a request, please contact us using the details in Section 13. Users in Taiwan may also refer to the notice in Section 9 of the Traditional Chinese version of this Policy, provided under the Personal Data Protection Act.</p>
+
+<h2>10. Data Security and International Transfers</h2>
+<p>Communications between the App, our server and our service providers are encrypted in transit. The keys used to access OpenAI's and Anthropic's services are stored only in the server's encrypted configuration and are not included in the App; the App only receives one-time, short-lived connection credentials. We take reasonable measures to protect information, but no method of transmission or storage is completely secure. Our service providers may process information in countries other than your own, including the United States.</p>
+
+<h2>11. Children's Privacy</h2>
+<p>The App is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child has provided personal information, please contact us.</p>
+
+<h2>12. Changes to This Policy</h2>
+<p>We may update this Policy from time to time. Changes will be posted on this page with a revised effective date. Where changes are material, we will provide additional notice in the App or on this page.</p>
+
+<h2>13. Contact Us</h2>
+<p>If you have any questions about this Policy or wish to exercise your rights, please contact us at <a href="mailto:mochicubby.support@gmail.com">mochicubby.support@gmail.com</a>.</p>
+<p class="muted"><a href="/thing-keep/en/terms">Terms of Use</a></p>
+</main></body></html>
