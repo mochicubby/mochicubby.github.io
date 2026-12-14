@@ -36,6 +36,10 @@
     document.querySelectorAll('[data-l10n-art]').forEach(function (img) {
       img.src = img.getAttribute('data-l10n-art') + (lang === 'en' ? '' : '.' + lang) + '.svg';
     });
+    document.querySelectorAll('[data-thing-privacy]').forEach(function (link) {
+      var localePath = lang === 'zh-Hant' || lang === 'zh-Hans' ? 'zh/' : (lang === 'ja' ? 'ja/' : '');
+      link.href = 'https://mochicubby.com/thing-keep/' + localePath + 'privacy';
+    });
     var sel = document.getElementById('lang-select'); if (sel) sel.value = lang;
   }
   if (I) {
@@ -47,92 +51,113 @@
     applyLang(pickLang());
   }
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Reveal sections as they scroll into view */
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
-  /* Auto-playing feature carousels */
-  var INTERVAL = 4200;
-  document.querySelectorAll('[data-carousel]').forEach(function (root) {
-    var slides = root.querySelectorAll('.slide');
-    var dotsBox = root.querySelector('.dots');
-    var index = 0, timer = null, paused = false, visible = false;
-
-    var dots = Array.prototype.map.call(slides, function (slide, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', slide.querySelector('figcaption strong').textContent);
-      b.innerHTML = '<i></i>';
-      b.addEventListener('click', function () { go(i); restart(); });
-      dotsBox.appendChild(b);
-      return b;
-    });
-    root.style.setProperty('--interval', INTERVAL + 'ms');
-
-    function go(i) {
-      index = (i + slides.length) % slides.length;
-      slides.forEach(function (s, k) {
-        s.classList.toggle('is-active', k === index);
-        s.setAttribute('aria-hidden', k === index ? 'false' : 'true');
-      });
-      dots.forEach(function (d, k) {
-        d.classList.toggle('is-active', k === index);
-        d.setAttribute('aria-selected', k === index ? 'true' : 'false');
-        // restart the progress fill animation
-        var bar = d.firstChild; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-      });
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('mc-theme', theme); } catch (e) {}
+  });
+  document.querySelectorAll('[data-carousel]').forEach(function (root, group) {
+    var slides = Array.from(root.querySelectorAll('.slide'));
+    var controls = root.querySelector('.dots');
+    var buttons = [];
+    var current = 0, timer = null, visible = false;
+    var focused = false, touching = false;
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = motion.matches;
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'carousel-playback';
+    function updatePlaybackLabel() {
+      var key = paused ? 'carousel.play' : 'carousel.pause';
+      toggle.setAttribute('data-i18n', key);
+      var lang = I ? I.langs.indexOf(document.documentElement.lang) : -1;
+      toggle.textContent = I && I.t[key] ? I.t[key][Math.max(0, lang)] : (paused ? 'Play slideshow' : 'Pause slideshow');
     }
-    function tick() { go(index + 1); }
-    function start() { if (!timer && !paused && visible && !reduce) timer = setInterval(tick, INTERVAL); }
-    function stop() { clearInterval(timer); timer = null; }
-    function restart() { stop(); start(); }
-
-    root.addEventListener('mouseenter', function () { paused = true; root.classList.add('is-paused'); stop(); });
-    root.addEventListener('mouseleave', function () { paused = false; root.classList.remove('is-paused'); restart(); });
-    root.addEventListener('focusin', function () { paused = true; root.classList.add('is-paused'); stop(); });
-    root.addEventListener('focusout', function () { paused = false; root.classList.remove('is-paused'); restart(); });
-
-    // swipe
-    var x0 = null;
-    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    root.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+    function schedule() {
+      clearTimeout(timer);
+      timer = null;
+      var playing = visible && !paused && !focused && !touching && !document.hidden;
+      root.setAttribute('data-playing', String(playing));
+      if (playing) timer = setTimeout(function () { show((current + 1) % slides.length); }, 4000);
+    }
+    toggle.addEventListener('click', function () {
+      paused = !paused;
+      if (!paused) focused = false;
+      updatePlaybackLabel();
+      schedule();
     });
-
-    // only play while on screen
+    root.appendChild(toggle);
+    updatePlaybackLabel();
+    // Pointer selection restarts autoplay; only keyboard focus pauses it.
+    root.addEventListener('focusin', function (event) {
+      focused = event.target.matches(':focus-visible');
+      schedule();
+    });
+    root.addEventListener('focusout', function (event) {
+      if (!root.contains(event.relatedTarget)) { focused = false; schedule(); }
+    });
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', function (event) {
+      if (event.matches) { paused = true; updatePlaybackLabel(); schedule(); }
+    });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
-        root.classList.toggle('is-playing', visible && !reduce);
-        visible ? start() : stop();
+        schedule();
       }, { threshold: 0.3 }).observe(root);
-    } else { visible = true; start(); }
+    } else { visible = true; }
 
-    if (reduce) root.classList.add('is-paused');
-    go(0);
-
-    // mode buttons elsewhere in the same section jump to a slide
-    var section = root.closest('section');
-    var modes = section ? section.querySelectorAll('[data-go]') : [];
-    modes.forEach(function (b) {
-      b.addEventListener('click', function () { go(+b.getAttribute('data-go')); restart(); });
+    function show(index) {
+      current = index;
+      slides.forEach(function (slide, i) {
+        slide.hidden = i !== index;
+        slide.classList.toggle('is-active', i === index);
+        buttons[i].classList.toggle('is-active', i === index);
+        buttons[i].setAttribute('aria-pressed', String(i === index));
+      });
+      schedule();
+    }
+    slides.forEach(function (slide, i) {
+      slide.id = 'feature-' + group + '-' + i;
+      var title = slide.querySelector('figcaption strong');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = title.textContent;
+      button.setAttribute('data-i18n', title.getAttribute('data-i18n'));
+      button.setAttribute('aria-controls', slide.id);
+      button.addEventListener('click', function (event) {
+        if (event.detail > 0) focused = false;
+        show(i);
+      });
+      button.addEventListener('keydown', function (event) {
+        focused = true; schedule();
+        var next;
+        if (event.key === 'ArrowRight') next = (i + 1) % slides.length;
+        if (event.key === 'ArrowLeft') next = (i + slides.length - 1) % slides.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = slides.length - 1;
+        if (next !== undefined) { event.preventDefault(); show(next); buttons[next].focus(); }
+      });
+      buttons.push(button);
+      controls.appendChild(button);
     });
-    var baseGo = go;
-    go = function (i) { baseGo(i); modes.forEach(function (b, k) { b.classList.toggle('is-active', k === index); }); };
-    go(0);
+    var x = null, y = null;
+    root.querySelector('.slides').addEventListener('touchstart', function (event) {
+      touching = true; schedule();
+      x = event.touches[0].clientX; y = event.touches[0].clientY;
+    }, { passive: true });
+    root.querySelector('.slides').addEventListener('touchend', function (event) {
+      touching = false; schedule();
+      if (x === null) return;
+      var dx = event.changedTouches[0].clientX - x;
+      var dy = event.changedTouches[0].clientY - y;
+      x = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        var current = slides.findIndex(function (slide) { return !slide.hidden; });
+        show((current + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+      }
+    }, { passive: true });
+    root.querySelector('.slides').addEventListener('touchcancel', function () { x = null; touching = false; schedule(); }, { passive: true });
+    show(0);
   });
 })();
