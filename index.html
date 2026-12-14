@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mochi Cubby</title>
 <meta name="description" content="Simple, handy apps for everyday little things, with cute companions to brighten your day.">
-<link rel="icon" type="image/png" href="/assets/brand/icon-cubby.png">
-<link rel="apple-touch-icon" href="/assets/brand/icon-cubby.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta property="og:title" content="Mochi Cubby">
 <meta property="og:description" content="Simple, handy apps that make everyday life a little easier and more joyful.">
-<meta property="og:image" content="https://mochicubby.com/assets/brand/logo-cubby.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mochicubby.com/">
+<meta property="og:image" content="https://mochicubby.com/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=20261214-2">
+<link rel="stylesheet" href="/assets/home.css?v=20261214-3">
 
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mc-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -21,9 +26,9 @@
 
 <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <div class="site-nav">
-  <a class="brand-name" href="#top"><img src="/assets/brand/icon-cubby.png" width="36" height="36" alt="">Mochi Cubby</a>
+  <a class="brand-name" href="#top"><img src="/assets/brand/icon-cubby-144.png" width="36" height="36" alt="">Mochi Cubby</a>
   <nav aria-label="Main"><a href="#apps" data-i18n="nav.apps">Our apps</a><a href="#about" data-i18n="nav.about">About</a></nav>
-  <button class="theme-toggle" type="button"><span aria-hidden="true">◐</span><span class="sr-only" data-i18n="theme">Switch light or dark appearance</span></button>
+  <button class="theme-toggle" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span class="sr-only" data-i18n="theme">Switch light or dark appearance</span></button>
   <label class="lang-pick">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
     <span class="sr-only" data-i18n="footer.lang">Language</span>
@@ -32,12 +37,12 @@
 </div>
 <header class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">A LITTLE CORNER OF EVERYDAY JOY</p>
+    <p class="eyebrow" data-i18n="hero.eyebrow">A little corner of everyday joy</p>
     <h1 data-i18n-html="hero.title">A little easier.<br>A little more joy.</h1>
     <p class="tagline" data-i18n-html="hero.tagline">Simple, handy apps for everyday little things,<br>with a few cute friends to brighten your day.</p>
     <a class="primary-link" href="#apps" data-i18n="hero.cta">Meet our apps</a>
   </div>
-  <div class="hero-art"><img src="/assets/brand/logo-cubby.png" alt="Mochi Cubby" width="1536" height="1024" fetchpriority="high"></div>
+  <div class="hero-art"><img src="/assets/brand/logo-cubby.webp" alt="Mochi Cubby" width="960" height="640" fetchpriority="high"></div>
 </header>
 <main id="main">
 <section class="app-intro" id="apps" aria-labelledby="apps-title">
@@ -72,7 +77,7 @@
       </div>
     </div>
 
-    <div class="carousel reveal" style="--d:.15s" data-carousel aria-roledescription="carousel" aria-label="Picki Land features">
+    <div class="carousel reveal" style="--d:.15s" data-carousel aria-roledescription="carousel" aria-label="Picki Land features" data-i18n-aria="aria.picki">
       <p class="demo-label" data-i18n="demo">Feature preview · choose a topic below</p><div class="slides">
         <figure class="slide is-active">
           <div class="stage" aria-hidden="true">
@@ -157,13 +162,13 @@
       <ul class="feats reveal" style="--d:.15s"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="thing.f1">Day counts, payments &amp; savings, checklists, logs and habit goals</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="thing.f2">Gentle reminders before things run out</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="thing.f3">Share with family over iCloud</span></li></ul>
       <div class="app-actions reveal" style="--d:.2s">
         <span class="store-btn is-soon" data-i18n="thing.soon">Coming soon</span>
-        <a class="text-link" data-thing-privacy href="https://mochicubby.com/thing-keep/privacy" data-i18n="link.privacy">Privacy</a>
-        <a class="text-link" data-thing-legal="terms" href="https://mochicubby.com/thing-keep/terms" data-i18n="link.terms">Terms</a>
-        <a class="text-link" data-thing-legal="support" href="https://mochicubby.com/thing-keep/support" data-i18n="link.support">Support</a>
+        <a class="text-link" data-thing-privacy href="/thing-keep/privacy" data-i18n="link.privacy">Privacy</a>
+        <a class="text-link" data-thing-legal="terms" href="/thing-keep/terms" data-i18n="link.terms">Terms</a>
+        <a class="text-link" data-thing-legal="support" href="/thing-keep/support" data-i18n="link.support">Support</a>
       </div>
     </div>
 
-    <div class="carousel reveal" style="--d:.15s" data-carousel aria-roledescription="carousel" aria-label="ThingKeep features">
+    <div class="carousel reveal" style="--d:.15s" data-carousel aria-roledescription="carousel" aria-label="ThingKeep features" data-i18n-aria="aria.thing">
       <p class="demo-label" data-i18n="demo">Feature preview · choose a topic below</p><div class="slides">
         <figure class="slide is-active">
           <div class="stage" aria-hidden="true">
@@ -231,7 +236,7 @@
 
 <section id="about" class="about">
   <div class="about-top">
-    <div class="cubby reveal"><img src="/assets/brand/mascot-cubby.png" alt="" width="1280" height="1280"></div>
+    <div class="cubby reveal"><img src="/assets/brand/mascot-cubby.webp" alt="" width="560" height="560" loading="lazy"></div>
     <div class="about-copy">
       <h2 class="reveal" data-i18n="about.title">About Mochi Cubby</h2>
       <p class="reveal" style="--d:.1s" data-i18n="about.p1">Mochi Cubby is a little creative corner for useful apps with a playful heart. We bring practical features, clear interfaces and lovable little companions together to make everyday tasks feel easier and more enjoyable.</p>
@@ -248,7 +253,7 @@
 </main>
 
 <footer class="site-footer reveal">
-  <a class="footer-logo" href="#top"><img src="/assets/brand/logo-cubby.png" alt="Mochi Cubby" width="1536" height="1024"></a>
+  <a class="footer-logo" href="#top"><img src="/assets/brand/logo-cubby.webp" alt="Mochi Cubby" width="960" height="640" loading="lazy"></a>
   <nav class="footer-links" aria-label="Footer">
     <a href="/privacy/" data-i18n="nav.privacy">Privacy Policy</a>
     <a href="mailto:mochicubby.support@gmail.com" data-i18n="nav.contact">Contact us</a>
@@ -258,7 +263,7 @@
 
 </footer>
 
-<script src="/assets/i18n.js?v=20261214-1" defer></script>
-<script src="/assets/home.js?v=20261214-2" defer></script>
+<script src="/assets/i18n.js?v=20261214-3" defer></script>
+<script src="/assets/home.js?v=20261214-3" defer></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
     var t = function (k) { var v = I.t[k]; return v ? (v[n] || v[0]) : null; };
     document.documentElement.lang = I.htmlLang[lang];
     document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v != null) el.setAttribute('aria-label', v); });
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-html')); if (v != null) el.innerHTML = v; });
     // Show the other name next to the tagline when the local name differs from the English one
     document.querySelectorAll('[data-alt]').forEach(function (el) {
@@ -38,7 +39,7 @@
     });
     document.querySelectorAll('[data-thing-privacy], [data-thing-legal]').forEach(function (link) {
       var localePath = lang === 'zh-Hant' || lang === 'zh-Hans' ? 'zh/' : (lang === 'ja' ? 'ja/' : '');
-      link.href = 'https://mochicubby.com/thing-keep/' + localePath + (link.getAttribute('data-thing-legal') || 'privacy');
+      link.href = '/thing-keep/' + localePath + (link.getAttribute('data-thing-legal') || 'privacy');
     });
     var sel = document.getElementById('lang-select'); if (sel) sel.value = lang;
   }
