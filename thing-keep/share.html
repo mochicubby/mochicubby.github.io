@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ThingKeep: someone shared an item with you</title>
+<meta name="description" content="Someone sent you an item for ThingKeep.">
+<meta property="og:title" content="ThingKeep: someone shared an item with you">
+<meta property="og:description" content="Open the link on iPhone to add it to ThingKeep.">
+<meta property="og:image" content="https://mochicubby.com/thing-keep/img/bunny-share.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F4FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16152B" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/thing-keep/img/icon.png">
+<link rel="apple-touch-icon" href="/thing-keep/img/icon.png">
+<style>
+  :root {
+    --bg: #F6F4FC; --surface: #FFFFFF; --text: #34325A; --text2: #64628A; --line: #E8E5F5;
+    --accent: #6266CA; --on-accent: #FFFFFF; --accent-soft: #E9E8FA; --accent-fg: #4C50B2;
+    --butter-soft: #FDF3D6; --shadow: 0 10px 30px rgba(76, 80, 178, .10);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16152B; --surface: #22213D; --text: #EEEDFB; --text2: #ABA9CF; --line: #3A3958;
+      --accent: #9094F2; --on-accent: #16152B; --accent-soft: #2D2B57; --accent-fg: #C3C4FB;
+      --butter-soft: #3A3220; --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang TC", "Hiragino Sans",
+      "Noto Sans TC", "Noto Sans JP", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      var(--bg);
+  }
+  main { max-width: 440px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 20px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  .hero { text-align: center; margin: 18px 0 6px; }
+  .hero img { width: 168px; height: auto; display: block; margin: 0 auto -6px; filter: drop-shadow(0 8px 14px rgba(98,102,202,.18)); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 8px 0 6px; letter-spacing: .01em; }
+  .sub { color: var(--text2); margin: 0 auto; max-width: 340px; font-size: 15.5px; }
+  .card {
+    background: var(--surface); border-radius: 24px; padding: 20px 20px 16px; margin: 22px 0 18px;
+    box-shadow: var(--shadow);
+  }
+  .chip {
+    display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent-fg); background: var(--accent-soft);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .item-title { font-size: 22px; font-weight: 800; margin: 8px 0 2px; word-break: break-word; }
+  .group { font-size: 13px; font-weight: 700; color: var(--text2); margin: 14px 0 2px; }
+  ul.rows { list-style: none; margin: 6px 0 0; padding: 0; }
+  ul.rows li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); word-break: break-word; }
+  ul.rows li:first-child { border-top: 0; }
+  ul.rows li::before {
+    content: ""; flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--line);
+  }
+  ul.facts { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.facts li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+  ul.facts li:first-child { border-top: 0; }
+  ul.facts li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .more { color: var(--text2); font-size: 14px; margin: 8px 0 0; }
+  .button {
+    display: block; text-align: center; background: var(--accent); color: var(--on-accent); font-weight: 800;
+    font-size: 17px; padding: 16px 20px; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 8px 18px rgba(98,102,202,.28);
+  }
+  .button:active { transform: scale(.98); }
+  .note {
+    background: var(--butter-soft); border-radius: 18px; padding: 12px 16px; margin: 18px 0 0; font-size: 14.5px;
+    color: var(--text);
+  }
+  .privacy { color: var(--text2); font-size: 13px; text-align: center; margin: 22px 0 0; }
+  footer { text-align: center; margin-top: 18px; font-size: 13px; }
+  footer a { color: var(--text2); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/thing-keep/img/icon.png" alt=""><span data-t="app">ThingKeep</span></a>
+
+  <div class="hero">
+    <img src="/thing-keep/img/bunny-share.png" width="400" height="380" alt="">
+    <h1 data-t="heading">Someone shared an item with you</h1>
+    <p class="sub" data-t="intro">Add it to ThingKeep and it becomes your own copy. Changes you make won’t affect the sender.</p>
+  </div>
+
+  <section class="card" id="preview" hidden>
+    <span class="chip" id="item-kind"></span>
+    <div class="item-title" id="item-title"></div>
+    <div id="item-rows"></div>
+  </section>
+
+  <section class="card" id="broken" hidden>
+    <div class="item-title" data-t="brokenTitle">This link looks incomplete</div>
+    <p class="sub" style="margin:4px 0 0" data-t="broken">Ask the sender to send the link again.</p>
+  </section>
+
+  <div id="actions" hidden>
+    <a class="button" id="open-app" href="#" data-t="open">Open in ThingKeep</a>
+  </div>
+
+  <p class="note" data-t="soon">ThingKeep is an iPhone app coming soon to the App Store.</p>
+  <p class="privacy" data-t="privacy">The item’s details are read on your device only and are never sent to our server.</p>
+  <footer><a href="/">Mochi Cubby</a></footer>
+</main>
+<script>
+// The item travels in the URL fragment (#v1.<base64url raw-deflate JSON>), which browsers never send to the server.
+// This page reads it locally only to show the item, and hands the same fragment to the app.
+(function () {
+  var lang = (navigator.language || "").toLowerCase();
+  var texts = {
+    en: {
+      kinds: { duration: "How long", progress: "How much left", checklist: "All set?", log: "How often", habit: "On track?" },
+      more: function (n) { return "and " + n + " more"; }
+    },
+    zh: {
+      title: "小事記得：有人分享了一個項目給你", html: "zh-Hant",
+      app: "小事記得",
+      heading: "有人分享了一個項目給你",
+      intro: "加到小事記得後就是你自己的一份，之後怎麼改都不會影響對方。",
+      brokenTitle: "這個連結好像不完整",
+      broken: "請對方再傳一次連結。",
+      open: "用小事記得開啟",
+      soon: "小事記得是 iPhone app，即將在 App Store 上架。",
+      privacy: "項目內容只在你的手機上讀取，不會傳到我們的伺服器。",
+      kinds: { duration: "用了多久", progress: "還差多少", checklist: "帶齊了嗎", log: "多久一次", habit: "做到了嗎" },
+      more: function (n) { return "還有 " + n + " 項"; }
+    },
+    ja: {
+      title: "ことキープ：アイテムが共有されました", html: "ja",
+      app: "ことキープ",
+      heading: "アイテムが共有されました",
+      intro: "ことキープに追加するとあなた専用のコピーになり、変更しても相手には影響しません。",
+      brokenTitle: "このリンクは途中で切れているようです",
+      broken: "もう一度リンクを送ってもらってください。",
+      open: "ことキープで開く",
+      soon: "ことキープは iPhone アプリで、まもなく App Store に登場します。",
+      privacy: "アイテムの内容はこの端末の中だけで読み取り、サーバーには送信しません。",
+      kinds: { duration: "何日目？", progress: "あといくら", checklist: "そろった？", log: "何日ごと？", habit: "できたかな" },
+      more: function (n) { return "ほか " + n + " 件"; }
+    }
+  };
+  var text = lang.indexOf("zh") === 0 ? texts.zh : lang.indexOf("ja") === 0 ? texts.ja : texts.en;
+  if (text !== texts.en) {
+    document.documentElement.lang = text.html;
+    document.title = text.title;
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      if (typeof text[el.dataset.t] === "string") el.textContent = text[el.dataset.t];
+    });
+  }
+
+  var L = {
+    en: {
+      every: function (n) { return "Every " + n + " day" + (n === 1 ? "" : "s"); },
+      everyRound: function (n) { return "Every " + n + " day" + (n === 1 ? "" : "s") + " per round"; },
+      rounds: function (n) { return n + " rounds in all"; },
+      tracksTime: "Tracks how long each round lasts",
+      monthly: function (d) { return "On day " + d + " of every month"; },
+      weekly: function (w) { return "Every " + w; },
+      afterDone: function (n) { return n + " day" + (n === 1 ? "" : "s") + " after the last time"; },
+      weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], join: ", ",
+      pay: function (when, amount) { return when + ": " + amount; },
+      periods: function (n) { return n + " payments in all"; },
+      goal: function (a) { return "Goal: " + a; },
+      by: function (d) { return "By " + d; },
+      reset: function (r) { return "Resets: " + r; },
+      due: function (d) { return "Due " + d; },
+      amount: function (c) { return "Records amounts (" + c + ")"; },
+      count: "Records each time",
+      habit: function (dir, n, unit, period) { return (dir === "atMost" ? "At most " : "At least ") + n + " " + unit + " a " + period; },
+      periodsName: { day: "day", week: "week", month: "month" }, scheduledPeriod: "scheduled day",
+      units: { times: "times", cups: "cups", milliliters: "ml", kilocalories: "kcal", books: "books", steps: "steps", sessions: "sessions" },
+      on: function (r) { return "On " + r; },
+      pack: function (n) { return "A pack of " + n; }
+    },
+    zh: {
+      every: function (n) { return "每 " + n + " 天"; },
+      everyRound: function (n) { return "每 " + n + " 天換一次"; },
+      rounds: function (n) { return "共 " + n + " 次"; },
+      tracksTime: "記錄每一次用了多久",
+      monthly: function (d) { return "每月 " + d + " 日"; },
+      weekly: function (w) { return "每週" + w; },
+      afterDone: function (n) { return "做完後 " + n + " 天"; },
+      weekdays: ["日", "一", "二", "三", "四", "五", "六"], join: "、",
+      pay: function (when, amount) { return when + "繳 " + amount; },
+      periods: function (n) { return "共 " + n + " 期"; },
+      goal: function (a) { return "目標 " + a; },
+      by: function (d) { return "目標日 " + d; },
+      reset: function (r) { return "自動重置：" + r; },
+      due: function (d) { return "期限 " + d; },
+      amount: function (c) { return "記錄金額（" + c + "）"; },
+      count: "記錄每一次",
+      habit: function (dir, n, unit, period) { return "每" + period + (dir === "atMost" ? "最多 " : "至少 ") + n + " " + unit; },
+      periodsName: { day: "天", week: "週", month: "月" }, scheduledPeriod: "次",
+      units: { times: "次", cups: "杯", milliliters: "毫升", kilocalories: "大卡", books: "本", steps: "步", sessions: "堂" },
+      on: function (r) { return "排程：" + r; },
+      pack: function (n) { return "堂數 " + n + " 堂"; }
+    },
+    ja: {
+      every: function (n) { return n + "日ごと"; },
+      everyRound: function (n) { return n + "日ごとに交換"; },
+      rounds: function (n) { return "全 " + n + " 回"; },
+      tracksTime: "1回ごとの期間を記録",
+      monthly: function (d) { return "毎月 " + d + " 日"; },
+      weekly: function (w) { return "毎週" + w; },
+      afterDone: function (n) { return "前回から " + n + " 日後"; },
+      weekdays: ["日", "月", "火", "水", "木", "金", "土"], join: "・",
+      pay: function (when, amount) { return when + "に " + amount; },
+      periods: function (n) { return "全 " + n + " 回払い"; },
+      goal: function (a) { return "目標 " + a; },
+      by: function (d) { return "目標日 " + d; },
+      reset: function (r) { return "自動リセット：" + r; },
+      due: function (d) { return "期限 " + d; },
+      amount: function (c) { return "金額を記録（" + c + "）"; },
+      count: "毎回を記録",
+      habit: function (dir, n, unit, period) { return period + (dir === "atMost" ? "最大 " : "最低 ") + n + " " + unit; },
+      periodsName: { day: "1日", week: "1週間", month: "1か月" }, scheduledPeriod: "1回につき",
+      units: { times: "回", cups: "杯", milliliters: "ml", kilocalories: "kcal", books: "冊", steps: "歩", sessions: "回" },
+      on: function (r) { return "スケジュール：" + r; },
+      pack: function (n) { return "回数券 " + n + " 回"; }
+    }
+  };
+  var locale = text === texts.zh ? "zh-TW" : text === texts.ja ? "ja-JP" : "en-US";
+  var t = text === texts.zh ? L.zh : text === texts.ja ? L.ja : L.en;
+  // Dates are seconds since 2001-01-01 (Swift's default JSON date).
+  function date(v, withTime) {
+    if (typeof v !== "number") return null;
+    var d = new Date((978307200 + v) * 1000);
+    var o = { year: "numeric", month: "numeric", day: "numeric" };
+    if (withTime) { o.hour = "numeric"; o.minute = "2-digit"; }
+    return d.toLocaleString(locale, o);
+  }
+  function money(m) {
+    if (!m || typeof m.minorUnits !== "number" || typeof m.currencyCode !== "string") return null;
+    try {
+      var f = new Intl.NumberFormat(locale, { style: "currency", currency: m.currencyCode });
+      var digits = f.resolvedOptions().maximumFractionDigits;
+      var value = m.minorUnits / Math.pow(10, digits);
+      if (value === Math.round(value)) {
+        f = new Intl.NumberFormat(locale, { style: "currency", currency: m.currencyCode, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+      return f.format(value);
+    } catch (e) { return null; }
+  }
+  function schedule(r) {
+    if (!r || typeof r.type !== "string") return null;
+    switch (r.type) {
+      case "everyNDays": return t.every(r.interval);
+      case "weekly": return t.weekly((r.weekdays || []).map(function (w) { return t.weekdays[(w - 1) % 7]; }).join(t.join));
+      case "monthly": return t.monthly(r.day);
+      case "daysAfterLastDone": return t.afterDone(r.interval);
+    }
+    return null;
+  }
+  function facts(k) {
+    var c = (k && k.config) || {}, out = [];
+    function add(v) { if (v) out.push(v); }
+    switch (k && k.kind) {
+      case "duration":
+        add(typeof c.targetDays === "number" ? t.everyRound(c.targetDays) : t.tracksTime);
+        if (c.cycleLimit && c.cycleLimit.type === "count") add(t.rounds(c.cycleLimit.value));
+        break;
+      case "progress":
+        if (c.mode === "savings") {
+          add(money(c.targetAmount) && t.goal(money(c.targetAmount)));
+          add(date(c.targetDate) && t.by(date(c.targetDate)));
+        } else {
+          var when = schedule(c.dueSchedule), amount = money(c.amountPerPeriod);
+          if (when && amount) add(t.pay(when, amount));
+          if (typeof c.totalPeriods === "number") add(t.periods(c.totalPeriods));
+        }
+        break;
+      case "checklist":
+        add(schedule(c.resetSchedule) && t.reset(schedule(c.resetSchedule)));
+        add(date(c.dueAt, true) && t.due(date(c.dueAt, true)));
+        break;
+      case "log":
+        add(c.tracksAmount && c.currencyCode ? t.amount(c.currencyCode) : t.count);
+        break;
+      case "habit":
+        var g = c.goal || {};
+        if (typeof g.target === "number" && g.unit) {
+          var unit = g.unit.type === "custom" ? String(g.unit.label || "") : (t.units[g.unit.type] || "");
+          add(t.habit(g.direction, g.target, unit, g.schedule ? t.scheduledPeriod : (t.periodsName[g.period] || "")));
+        }
+        add(schedule(g.schedule) && t.on(schedule(g.schedule)));
+        if (g.quota && typeof g.quota.total === "number") add(t.pack(g.quota.total));
+        break;
+    }
+    return out;
+  }
+  var fragment = location.hash.slice(1);
+  if (!/^v1\.[A-Za-z0-9_-]+$/.test(fragment)) { document.getElementById("broken").hidden = false; return; }
+  document.getElementById("open-app").href = "thingkeep://share#" + fragment;
+  document.getElementById("actions").hidden = false;
+  if (!("DecompressionStream" in window)) return;
+  var b64 = fragment.slice(3).replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  var bytes;
+  try { bytes = Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); } catch (e) { return; }
+  var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  new Response(stream).text().then(function (json) {
+    var item = JSON.parse(json);
+    if (typeof item.t !== "string") return;
+    document.getElementById("item-title").textContent = item.t;
+    var kind = item.k && text.kinds[item.k.kind];
+    var chip = document.getElementById("item-kind");
+    if (kind) chip.textContent = kind; else chip.hidden = true;
+    var box = document.getElementById("item-rows");
+    var lines = facts(item.k);
+    if (lines.length) {
+      var factList = document.createElement("ul");
+      factList.className = "facts";
+      lines.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        factList.appendChild(li);
+      });
+      box.appendChild(factList);
+    }
+    var limit = 12, shown = 0, total = 0;
+    (item.l || []).forEach(function (section) {
+      var rows = (section.rows || []).filter(function (row) { return typeof row === "string"; });
+      total += rows.length;
+      if (shown >= limit || !rows.length) return;
+      if (typeof section.name === "string") {
+        var head = document.createElement("div");
+        head.className = "group";
+        head.textContent = section.name;
+        box.appendChild(head);
+      }
+      var list = document.createElement("ul");
+      list.className = "rows";
+      rows.forEach(function (row) {
+        if (shown >= limit) return;
+        shown += 1;
+        var li = document.createElement("li");
+        li.textContent = row;
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+    });
+    if (total > shown) {
+      var more = document.createElement("p");
+      more.className = "more";
+      more.textContent = text.more(total - shown);
+      box.appendChild(more);
+    }
+    document.getElementById("preview").hidden = false;
+  }).catch(function () {});
+})();
+</script>
+</body></html>

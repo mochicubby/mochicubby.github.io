@@ -36,9 +36,9 @@
     document.querySelectorAll('[data-l10n-art]').forEach(function (img) {
       img.src = img.getAttribute('data-l10n-art') + (lang === 'en' ? '' : '.' + lang) + '.svg';
     });
-    document.querySelectorAll('[data-thing-privacy]').forEach(function (link) {
+    document.querySelectorAll('[data-thing-privacy], [data-thing-legal]').forEach(function (link) {
       var localePath = lang === 'zh-Hant' || lang === 'zh-Hans' ? 'zh/' : (lang === 'ja' ? 'ja/' : '');
-      link.href = 'https://mochicubby.com/thing-keep/' + localePath + 'privacy';
+      link.href = 'https://mochicubby.com/thing-keep/' + localePath + (link.getAttribute('data-thing-legal') || 'privacy');
     });
     var sel = document.getElementById('lang-select'); if (sel) sel.value = lang;
   }
