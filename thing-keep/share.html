@@ -74,6 +74,7 @@
     background: var(--butter-soft); border-radius: 18px; padding: 12px 16px; margin: 18px 0 0; font-size: 14.5px;
     color: var(--text);
   }
+  .note a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
   .privacy { color: var(--text2); font-size: 13px; text-align: center; margin: 22px 0 0; }
   footer { text-align: center; margin-top: 18px; font-size: 13px; }
   footer a { color: var(--text2); }
@@ -105,7 +106,7 @@
     <a class="button" id="open-app" href="#" data-t="open">Open in ThingKeep</a>
   </div>
 
-  <p class="note" data-t="soon">ThingKeep is an iPhone app coming soon to the App Store.</p>
+  <p class="note"><span data-t="soon">Don’t have ThingKeep yet? It’s a free iPhone app.</span> <a href="https://apps.apple.com/app/id6838226618" target="_blank" rel="noopener" data-t="getApp">Get it on the App Store</a></p>
   <p class="privacy" data-t="privacy">The item’s details are read on your device only and are never sent to our server.</p>
   <footer><a href="/">Mochi Cubby</a></footer>
 </main>
@@ -127,7 +128,8 @@
       brokenTitle: "這個連結好像不完整",
       broken: "請對方再傳一次連結。",
       open: "用小事記得開啟",
-      soon: "小事記得是 iPhone app，即將在 App Store 上架。",
+      soon: "還沒有小事記得嗎？它是免費的 iPhone app。",
+      getApp: "到 App Store 下載",
       privacy: "項目內容只在你的手機上讀取，不會傳到我們的伺服器。",
       kinds: { duration: "用了多久", progress: "還差多少", checklist: "帶齊了嗎", log: "多久一次", habit: "做到了嗎" },
       more: function (n) { return "還有 " + n + " 項"; }
@@ -140,7 +142,8 @@
       brokenTitle: "このリンクは途中で切れているようです",
       broken: "もう一度リンクを送ってもらってください。",
       open: "ことキープで開く",
-      soon: "ことキープは iPhone アプリで、まもなく App Store に登場します。",
+      soon: "ことキープをまだお持ちでない方へ：無料の iPhone アプリです。",
+      getApp: "App Store で入手",
       privacy: "アイテムの内容はこの端末の中だけで読み取り、サーバーには送信しません。",
       kinds: { duration: "何日目？", progress: "あといくら", checklist: "そろった？", log: "何日ごと？", habit: "できたかな" },
       more: function (n) { return "ほか " + n + " 件"; }

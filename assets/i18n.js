@@ -102,7 +102,6 @@ window.MC_I18N = {
     'thing.f1': ["Day counts, payments & savings, checklists, logs and habit goals","天數追蹤、繳款存錢、檢查清單、次數紀錄與習慣目標","天数追踪、缴款存钱、检查清单、次数记录与习惯目标","日数カウント、支払い・貯金、チェックリスト、回数の記録、習慣の目標","날짜 추적, 납부와 저축, 체크리스트, 횟수 기록, 습관 목표","Conteo de días, pagos y ahorros, listas, registros y metas de hábitos","Contagem de dias, pagamentos e economias, listas, registros e metas de hábitos"],
     'thing.f2': ['Gentle reminders before things run out', '快用完或到期前溫柔提醒', '快用完或到期前温柔提醒', 'なくなる前にやさしくお知らせ', '다 떨어지기 전에 다정한 알림', 'Recordatorios amables antes de que algo se acabe', 'Lembretes gentis antes de algo acabar'],
     'thing.f3': ['Share with family over iCloud', '透過 iCloud 和家人一起記', '通过 iCloud 和家人一起记', 'iCloud で家族と共有', 'iCloud로 가족과 함께 기록', 'Comparte con tu familia por iCloud', 'Compartilhe com a família pelo iCloud'],
-    'thing.soon': ['Coming soon', '即將推出', '即将推出', '近日公開', '출시 예정', 'Próximamente', 'Em breve'],
 
     'tk.used.k': ["Day count","天數追蹤","天数追踪","日数カウント","날짜 추적","Conteo de días","Contagem de dias"],
     'tk.used.n': ['Toothbrush', '牙刷', '牙刷', '歯ブラシ', '칫솔', 'Cepillo de dientes', 'Escova de dentes'],
