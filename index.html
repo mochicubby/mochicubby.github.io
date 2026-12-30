@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=20261221-1">
+<link rel="stylesheet" href="/assets/home.css?v=20261231-1">
 
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mc-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -51,6 +51,7 @@
   <div class="app-paths">
     <a href="#picki-land" class="app-path path-picki"><img src="/assets/apps/picki-land/fufu-wave.png" width="420" height="420" alt=""><span><small data-i18n="path.picki">For the “what should I choose?” moments</small><b>Picki Land</b><span data-i18n="picki.tag">Decision helper</span></span></a>
     <a href="#thingkeep" class="app-path path-thing"><img src="/assets/apps/thing-keep/bunny-wave.png" width="420" height="400" alt=""><span><small data-i18n="path.thing">For the little things on your mind</small><b>ThingKeep</b><span data-i18n="thing.tag">Life tracker</span></span></a>
+    <a href="#centerkeep" class="app-path path-center"><img src="/assets/apps/center-keep/icon.png" width="180" height="180" alt=""><span><small data-i18n="path.center">When there’s no one to film you</small><b>CenterKeep</b><span data-i18n="center.tag">Auto-tracking camera</span></span></a>
   </div>
 </section>
 <!-- ========== Picki Land ========== -->
@@ -237,6 +238,49 @@
   </div>
 </section>
 
+<section id="centerkeep" class="app app-center">
+  <div class="app-inner">
+    <div class="app-copy">
+      <div class="app-head reveal">
+        <img class="app-icon" src="/assets/apps/center-keep/icon.png" alt="" width="72" height="72">
+        <div>
+          <h2 class="app-name">CenterKeep</h2>
+          <p class="app-sub"><span data-i18n="center.tag">Auto-tracking camera</span></p>
+        </div>
+      </div>
+      <p class="app-lede reveal" data-i18n="center.lede" style="--d:.1s">Bouldering, roped climbing or dance practice: set up your iPhone and start recording. CenterKeep follows your moves and adjusts the zoom to keep you in frame.</p>
+      <ul class="feats reveal" style="--d:.15s">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="center.f1">Tap to choose who to follow, even while recording.</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="center.f2">Keep the original video and you can reframe the shot later.</span></li>
+      </ul>
+      <div class="app-actions reveal" style="--d:.2s">
+        <span class="center-soon" data-i18n="center.soon">Coming soon</span>
+        <a class="text-link" data-center-legal="privacy" href="/center-keep/privacy" data-i18n="link.privacy">Privacy</a>
+        <a class="text-link" data-center-legal="terms" href="/center-keep/terms" data-i18n="link.terms">Terms</a>
+        <a class="text-link" data-center-legal="support" href="/center-keep/support" data-i18n="link.support">Support</a>
+      </div>
+    </div>
+    <div class="carousel reveal" style="--d:.15s" data-carousel aria-roledescription="carousel" aria-label="CenterKeep">
+      <p class="demo-label" data-i18n="demo">Feature preview · choose a topic below</p>
+      <div class="slides">
+        <figure class="slide is-active">
+          <img loading="lazy" src="/assets/apps/center-keep/bouldering.jpg" width="1080" height="720" alt="">
+          <figcaption><strong data-i18n="center.climb">Bouldering</strong><span data-i18n="center.climbDesc">Your iPhone sees the whole wall. The clip stays on you, so you can check your footwork.</span></figcaption>
+        </figure>
+        <figure class="slide">
+          <img loading="lazy" src="/assets/apps/center-keep/roped-climbing.jpg" width="1080" height="720" alt="">
+          <figcaption><strong data-i18n="center.rope">Roped climbing</strong><span data-i18n="center.ropeDesc">Your belayer’s hands stay on the rope while the frame follows you up the wall.</span></figcaption>
+        </figure>
+        <figure class="slide">
+          <img loading="lazy" src="/assets/apps/center-keep/dance.jpg" width="1080" height="720" alt="">
+          <figcaption><strong data-i18n="center.dance">Dance</strong><span data-i18n="center.danceDesc">Move across the studio and the frame follows your steps.</span></figcaption>
+        </figure>
+      </div>
+      <div class="dots" role="group"></div>
+    </div>
+  </div>
+</section>
+
 <section id="about" class="about">
   <div class="about-top">
     <div class="cubby reveal"><img src="/assets/brand/mascot-cubby.webp" alt="" width="560" height="560" loading="lazy"></div>
@@ -262,11 +306,11 @@
     <a href="mailto:mochicubby.support@gmail.com" data-i18n="nav.contact">Contact us</a>
   </nav>
   <p class="footer-meta"><span data-i18n="footer.contact">Contact:</span> <a href="mailto:mochicubby.support@gmail.com">mochicubby.support@gmail.com</a></p>
-  <p class="footer-meta"><span data-i18n="footer.updated">Last updated:</span> <time datetime="2026-12-14">December 14, 2026</time> · © 2026 Mochi Cubby</p>
+  <p class="footer-meta"><span data-i18n="footer.updated">Last updated:</span> <time datetime="2026-12-31">December 31, 2026</time> · © 2026 Mochi Cubby</p>
 
 </footer>
 
-<script src="/assets/i18n.js?v=20261221-1" defer></script>
-<script src="/assets/home.js?v=20261221-1" defer></script>
+<script src="/assets/i18n.js?v=20261231-1" defer></script>
+<script src="/assets/home.js?v=20261231-1" defer></script>
 </body>
 </html>

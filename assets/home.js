@@ -37,8 +37,13 @@
     document.querySelectorAll('[data-l10n-art]').forEach(function (img) {
       img.src = img.getAttribute('data-l10n-art') + (lang === 'en' ? '' : '.' + lang) + '.svg';
     });
-    document.querySelectorAll('[data-thing-privacy], [data-thing-legal]').forEach(function (link) {
+    document.querySelectorAll('[data-thing-privacy], [data-thing-legal], [data-center-legal]').forEach(function (link) {
       var localePath = lang === 'zh-Hant' || lang === 'zh-Hans' ? 'zh/' : (lang === 'ja' ? 'ja/' : '');
+      var centerPage = link.getAttribute('data-center-legal');
+      if (centerPage) {
+        link.href = '/center-keep/' + localePath + centerPage;
+        return;
+      }
       link.href = '/thing-keep/' + localePath + (link.getAttribute('data-thing-legal') || 'privacy');
     });
     var sel = document.getElementById('lang-select'); if (sel) sel.value = lang;
