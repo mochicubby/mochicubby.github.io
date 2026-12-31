@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=20261231-1">
+<link rel="stylesheet" href="/assets/home.css?v=20261231-2">
 
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mc-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -248,8 +248,9 @@
           <p class="app-sub"><span data-i18n="center.tag">Auto-tracking camera</span></p>
         </div>
       </div>
-      <p class="app-lede reveal" data-i18n="center.lede" style="--d:.1s">Bouldering, roped climbing or dance practice: set up your iPhone and start recording. CenterKeep follows your moves and adjusts the zoom to keep you in frame.</p>
+      <p class="app-lede reveal" data-i18n="center.lede" style="--d:.1s">Bouldering, roped climbing or dance practice: set up your phone and start recording. CenterKeep follows your moves and adjusts the zoom to keep you in frame.</p>
       <ul class="feats reveal" style="--d:.15s">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="center.track">Automatic tracking: wherever you move, the frame moves with you.</span></li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="center.f1">Tap to choose who to follow, even while recording.</span></li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="center.f2">Keep the original video and you can reframe the shot later.</span></li>
       </ul>
@@ -264,16 +265,48 @@
       <p class="demo-label" data-i18n="demo">Feature preview · choose a topic below</p>
       <div class="slides">
         <figure class="slide is-active">
-          <img loading="lazy" src="/assets/apps/center-keep/bouldering.jpg" width="1080" height="720" alt="">
-          <figcaption><strong data-i18n="center.climb">Bouldering</strong><span data-i18n="center.climbDesc">Your iPhone sees the whole wall. The clip stays on you, so you can check your footwork.</span></figcaption>
+          <div class="stage" aria-hidden="true">
+            <img loading="lazy" class="ck-bg" src="/assets/apps/center-keep/art/wall.webp" alt="">
+            <div class="ck-move ck-boulder"><img loading="lazy" class="ck-pose ck-b1" src="/assets/apps/center-keep/art/start.webp" alt="" style="--h:23%"><img loading="lazy" class="ck-pose flip ck-b2" src="/assets/apps/center-keep/art/reach.webp" alt="" style="--h:26.7%"><img loading="lazy" class="ck-pose ck-b3" src="/assets/apps/center-keep/art/reach.webp" alt="" style="--h:26.7%"><img loading="lazy" class="ck-pose ck-b4" src="/assets/apps/center-keep/art/top.webp" alt="" style="--h:38%"></div>
+            <div class="ck-track ck-boulder"><div class="ck-frame" style="--fw:22%;--fh:48%"><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <figcaption><strong data-i18n="center.climb">Bouldering</strong><span data-i18n="center.climbDesc">Your phone sees the whole wall. The clip stays on you, so you can check your footwork.</span></figcaption>
         </figure>
         <figure class="slide">
-          <img loading="lazy" src="/assets/apps/center-keep/roped-climbing.jpg" width="1080" height="720" alt="">
+          <div class="stage" aria-hidden="true">
+            <img loading="lazy" class="ck-bg" src="/assets/apps/center-keep/art/rope-wall.webp" alt="">
+            <div class="ck-rope"></div>
+            <div class="ck-move ck-roped"><img loading="lazy" class="ck-pose ck-r1" src="/assets/apps/center-keep/art/roped.webp" alt="" style="--h:31%"><img loading="lazy" class="ck-pose flip ck-r2" src="/assets/apps/center-keep/art/roped.webp" alt="" style="--h:31%"><img loading="lazy" class="ck-pose ck-r3" src="/assets/apps/center-keep/art/roped.webp" alt="" style="--h:31%"></div>
+            <div class="ck-track ck-roped"><div class="ck-frame" style="--fw:22%;--fh:42%"><i></i><i></i><i></i><i></i></div></div>
+          </div>
           <figcaption><strong data-i18n="center.rope">Roped climbing</strong><span data-i18n="center.ropeDesc">Your belayer’s hands stay on the rope while the frame follows you up the wall.</span></figcaption>
         </figure>
         <figure class="slide">
-          <img loading="lazy" src="/assets/apps/center-keep/dance.jpg" width="1080" height="720" alt="">
+          <div class="stage" aria-hidden="true">
+            <img loading="lazy" class="ck-bg" src="/assets/apps/center-keep/art/studio.webp" alt="">
+            <div class="ck-move ck-dance-shadow"><div class="ck-shadow"></div></div>
+            <div class="ck-move ck-dance"><img loading="lazy" class="ck-pose ck-d1" src="/assets/apps/center-keep/art/dancer-1.webp" alt="" style="--h:52%"><img loading="lazy" class="ck-pose ck-d2" src="/assets/apps/center-keep/art/dancer-2.webp" alt="" style="--h:50%"><img loading="lazy" class="ck-pose flip ck-d3" src="/assets/apps/center-keep/art/dancer-1.webp" alt="" style="--h:52%"></div>
+            <div class="ck-track ck-dance"><div class="ck-frame" style="--fw:36%;--fh:64%"><i></i><i></i><i></i><i></i></div></div>
+          </div>
           <figcaption><strong data-i18n="center.dance">Dance</strong><span data-i18n="center.danceDesc">Move across the studio and the frame follows your steps.</span></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="stage" aria-hidden="true">
+            <img loading="lazy" class="ck-bg" src="/assets/apps/center-keep/art/studio.webp" alt="">
+            <img loading="lazy" class="ck-person" src="/assets/apps/center-keep/art/dancer-2.webp" alt="" style="--x:27%"><img loading="lazy" class="ck-person" src="/assets/apps/center-keep/art/friend.webp" alt="" style="--x:73%;--dl:-.6s">
+            <div class="ck-track ck-pick"><div class="ck-frame" style="--fw:36%;--fh:64%"><i></i><i></i><i></i><i></i></div></div>
+            <div class="ck-tap"></div>
+          </div>
+          <figcaption><strong data-i18n="center.pick">Choose who to follow</strong><span data-i18n="center.pickDesc">Several people in view? Tap one, and the frame moves to them.</span></figcaption>
+        </figure>
+        <figure class="slide">
+          <div class="stage" aria-hidden="true">
+            <img loading="lazy" class="ck-bg" src="/assets/apps/center-keep/art/wall.webp" alt="">
+            <img loading="lazy" class="ck-still" src="/assets/apps/center-keep/art/reach.webp" alt="">
+            <div class="ck-frame ck-crop"><i></i><i></i><i></i><i></i></div>
+            <div class="ck-scrub"></div>
+          </div>
+          <figcaption><strong data-i18n="center.reframe">Reframe</strong><span data-i18n="center.reframeDesc">Go back to the original video, then pick a new person or framing.</span></figcaption>
         </figure>
       </div>
       <div class="dots" role="group"></div>
@@ -310,7 +343,7 @@
 
 </footer>
 
-<script src="/assets/i18n.js?v=20261231-1" defer></script>
-<script src="/assets/home.js?v=20261231-1" defer></script>
+<script src="/assets/i18n.js?v=20261231-2" defer></script>
+<script src="/assets/home.js?v=20261231-2" defer></script>
 </body>
 </html>
