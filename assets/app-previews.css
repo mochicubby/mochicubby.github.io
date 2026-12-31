@@ -153,3 +153,59 @@
   .tk-card.center{left:12px;width:240px}
   .notif{width:220px;right:10px}
 }
+
+/* CenterKeep: the figure moves and the yellow frame follows a beat later.
+   Keyframe positions are percentages of the 3:2 stage. Rest state = last pose, used for reduced motion. */
+.app-center .stage{height:auto;aspect-ratio:3/2;background:#1b7f95}
+.app-center .stage img{position:absolute;display:block;max-width:none}
+.ck-bg{inset:0;width:100%;height:100%}
+.ck-move,.ck-track{position:absolute;inset:0}
+.ck-pose{left:50%;top:50%;width:auto;height:var(--h);translate:-50% -50%;opacity:0}
+.ck-pose:last-child{opacity:1}
+.ck-pose.flip{scale:-1 1}
+.ck-frame{position:absolute;left:calc(50% - var(--fw)/2);top:calc(50% - var(--fh)/2);width:var(--fw);height:var(--fh)}
+.ck-frame i{position:absolute;width:clamp(18px,22%,30px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M4 26V11a7 7 0 0 1 7-7h15' fill='none' stroke='%23FFD84D' stroke-width='6.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(20,40,60,.35))}
+.ck-frame i:nth-child(1){left:0;top:0}.ck-frame i:nth-child(2){right:0;top:0;rotate:90deg}.ck-frame i:nth-child(3){right:0;bottom:0;rotate:180deg}.ck-frame i:nth-child(4){left:0;bottom:0;rotate:270deg}
+.slide.is-active .ck-move,.slide.is-active .ck-pose,.slide.is-active .ck-rope{animation:var(--a) 5s linear infinite}
+.slide.is-active .ck-track{animation:var(--a) 5s linear .14s infinite backwards}
+.ck-boulder{--a:ckBoulder;transform:translate(35.3%,-10.8%)}
+.ck-roped{--a:ckRope;transform:translate(6.51%,-27.05%)}
+.ck-dance{--a:ckDance;transform:translate(26%,12%)}
+.ck-pick{--a:ckPick;transform:translate(23%,12%)}
+.ck-b1{--a:ckB1}.ck-b2{--a:ckB2}.ck-b3{--a:ckB3}.ck-b4{--a:ckB4}
+.ck-r1{--a:ckR1}.ck-r2{--a:ckR2}.ck-r3{--a:ckR3}
+.ck-d1{--a:ckD1}.ck-d2{--a:ckD2}.ck-d3{--a:ckD3}
+.ck-rope{--a:ckLine;position:absolute;left:42.97%;top:59.77%;width:50%;height:1.5%;margin-top:-.5%;background:linear-gradient(#f58a78,#e0604f);transform-origin:0 50%;transform:rotate(-63.83deg) scaleX(0.544)}
+.ck-shadow{position:absolute;left:41%;top:87%;width:18%;height:5%;border-radius:50%;background:rgba(70,50,90,.28);filter:blur(5px)}
+.ck-dance-shadow{--a:ckDanceShadow;transform:translate(26%,0%)}
+.ck-person{top:62%;left:var(--x);width:auto;height:50%;translate:-50% -50%;transform-origin:50% 100%}
+.slide.is-active .ck-person{animation:ckSway 1.25s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes ckSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.ck-tap{position:absolute;left:73%;top:56%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.85);opacity:0}
+.ck-tap:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff}
+.slide.is-active .ck-tap{animation:ckTap 5s ease infinite}
+.slide.is-active .ck-tap:after{animation:ckRipple 5s ease-out infinite}
+@keyframes ckTap{0%,18%{opacity:0;transform:scale(1.7)}25%{opacity:1;transform:scale(1)}28%{transform:scale(.8)}33%{opacity:1;transform:scale(1)}42%,100%{opacity:0;transform:scale(1)}}
+@keyframes ckRipple{0%,27%{transform:scale(1);opacity:0}29%{opacity:1}44%,100%{transform:scale(2.6);opacity:0}}
+.ck-still{left:49.5%;top:52.6%;width:auto;height:26.7%;translate:-50% -50%}
+.ck-crop{left:36%;top:18%;width:27%;height:69%;border-radius:12px;box-shadow:0 0 0 100vmax rgba(8,30,40,.52)}
+.slide.is-active .ck-crop{animation:ckCrop 5s ease-in-out infinite}
+@keyframes ckCrop{0%,14%{left:6%;top:9%;width:88%;height:78%}36%,48%{left:27%;top:26%;width:45%;height:52%}68%,95%{left:36%;top:18%;width:27%;height:69%}100%{left:6%;top:9%;width:88%;height:78%}}
+.ck-scrub{position:absolute;left:6%;right:6%;bottom:4%;height:5px;border-radius:9px;background:rgba(255,255,255,.45)}
+.ck-scrub:after{content:"";position:absolute;left:46%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+@keyframes ckBoulder{0%{transform:translate(-36.3%,17.9%);opacity:0}2%{transform:translate(-36.3%,17.9%);opacity:1}12%{transform:translate(-36.3%,17.9%)}14.12%{transform:translate(-35.56%,17.56%)}16.25%{transform:translate(-33.6%,16.67%)}18.38%{transform:translate(-30.83%,15.4%)}20.5%{transform:translate(-27.65%,13.95%)}22.62%{transform:translate(-24.47%,12.5%)}24.75%{transform:translate(-21.7%,11.23%)}26.88%{transform:translate(-19.74%,10.34%)}29%{transform:translate(-19%,10%)}33%{transform:translate(-19%,10%)}35%{transform:translate(-18.21%,9.68%)}37%{transform:translate(-16.11%,8.84%)}39%{transform:translate(-13.15%,7.66%)}41%{transform:translate(-9.75%,6.3%)}43%{transform:translate(-6.35%,4.94%)}45%{transform:translate(-3.39%,3.76%)}47%{transform:translate(-1.29%,2.92%)}49%{transform:translate(-0.5%,2.6%)}55%{transform:translate(-0.5%,2.6%)}57.38%{transform:translate(1.04%,2.02%)}59.75%{transform:translate(5.09%,0.51%)}62.12%{transform:translate(10.83%,-1.64%)}64.5%{transform:translate(17.4%,-4.1%)}66.88%{transform:translate(23.97%,-6.56%)}69.25%{transform:translate(29.71%,-8.71%)}71.62%{transform:translate(33.76%,-10.22%)}74%{transform:translate(35.3%,-10.8%)}95%{transform:translate(35.3%,-10.8%);opacity:1}100%{transform:translate(35.3%,-10.8%);opacity:0}}
+@keyframes ckB1{0%{opacity:1}19.8%{opacity:1}20.6%{opacity:0}100%{opacity:0}}
+@keyframes ckB2{0%{opacity:0}18.2%{opacity:0}19.8%{opacity:1}42.8%{opacity:1}43.6%{opacity:0}100%{opacity:0}}
+@keyframes ckB3{0%{opacity:0}41.2%{opacity:0}42.8%{opacity:1}65.8%{opacity:1}66.6%{opacity:0}100%{opacity:0}}
+@keyframes ckB4{0%{opacity:0}64.2%{opacity:0}65.8%{opacity:1}100%{opacity:1}}
+@keyframes ckRope{0%{transform:translate(4.56%,9.18%);opacity:0}2%{transform:translate(4.56%,9.18%);opacity:1}14%{transform:translate(4.56%,9.18%)}16.5%{transform:translate(4.81%,8.42%)}19%{transform:translate(5.49%,6.42%)}21.5%{transform:translate(6.45%,3.59%)}24%{transform:translate(7.55%,0.34%)}26.5%{transform:translate(8.65%,-2.9%)}29%{transform:translate(9.61%,-5.73%)}31.5%{transform:translate(10.29%,-7.74%)}34%{transform:translate(10.55%,-8.5%)}42%{transform:translate(10.55%,-8.5%)}44.75%{transform:translate(10.37%,-9.29%)}47.5%{transform:translate(9.92%,-11.4%)}50.25%{transform:translate(9.27%,-14.37%)}53%{transform:translate(8.53%,-17.77%)}55.75%{transform:translate(7.79%,-21.18%)}58.5%{transform:translate(7.14%,-24.15%)}61.25%{transform:translate(6.68%,-26.25%)}64%{transform:translate(6.51%,-27.05%)}95%{transform:translate(6.51%,-27.05%);opacity:1}100%{transform:translate(6.51%,-27.05%);opacity:0}}
+@keyframes ckR1{0%{opacity:1}24.8%{opacity:1}25.6%{opacity:0}100%{opacity:0}}
+@keyframes ckR2{0%{opacity:0}23.2%{opacity:0}24.8%{opacity:1}53.8%{opacity:1}54.6%{opacity:0}100%{opacity:0}}
+@keyframes ckR3{0%{opacity:0}52.2%{opacity:0}53.8%{opacity:1}100%{opacity:1}}
+@keyframes ckLine{0%{transform:rotate(-1.49deg) scaleX(0.201)}14%{transform:rotate(-1.49deg) scaleX(0.201)}16.5%{transform:rotate(-4.26deg) scaleX(0.207)}19%{transform:rotate(-10.84deg) scaleX(0.224)}21.5%{transform:rotate(-18.48deg) scaleX(0.252)}24%{transform:rotate(-20.88deg) scaleX(0.345)}26.5%{transform:rotate(-25.76deg) scaleX(0.383)}29%{transform:rotate(-29.29deg) scaleX(0.417)}31.5%{transform:rotate(-31.45deg) scaleX(0.442)}34%{transform:rotate(-32.2deg) scaleX(0.452)}42%{transform:rotate(-32.2deg) scaleX(0.452)}44.75%{transform:rotate(-33.57deg) scaleX(0.455)}47.5%{transform:rotate(-37.08deg) scaleX(0.464)}50.25%{transform:rotate(-41.8deg) scaleX(0.479)}53%{transform:rotate(-52.45deg) scaleX(0.460)}55.75%{transform:rotate(-57.08deg) scaleX(0.488)}58.5%{transform:rotate(-60.68deg) scaleX(0.516)}61.25%{transform:rotate(-63deg) scaleX(0.536)}64%{transform:rotate(-63.83deg) scaleX(0.544)}100%{transform:rotate(-63.83deg) scaleX(0.544)}}
+@keyframes ckDance{0%{transform:translate(-28%,12%);opacity:0}2%{transform:translate(-28%,12%);opacity:1}10%{transform:translate(-28%,12%)}11%{transform:translate(-27.53%,11.7%)}12%{transform:translate(-26.28%,10.91%)}13%{transform:translate(-24.52%,9.79%)}14%{transform:translate(-22.5%,8.5%)}15%{transform:translate(-20.48%,7.21%)}16%{transform:translate(-18.72%,6.09%)}17%{transform:translate(-17.47%,5.3%)}18%{transform:translate(-17%,5%)}19%{transform:translate(-16.53%,5.3%)}20%{transform:translate(-15.28%,6.09%)}21%{transform:translate(-13.52%,7.21%)}22%{transform:translate(-11.5%,8.5%)}23%{transform:translate(-9.48%,9.79%)}24%{transform:translate(-7.72%,10.91%)}25%{transform:translate(-6.47%,11.7%)}26%{transform:translate(-6%,12%)}32%{transform:translate(-6%,12%)}33.12%{transform:translate(-5.44%,11.66%)}34.25%{transform:translate(-3.97%,10.75%)}35.38%{transform:translate(-1.89%,9.47%)}36.5%{transform:translate(0.5%,8%)}37.62%{transform:translate(2.89%,6.53%)}38.75%{transform:translate(4.97%,5.25%)}39.88%{transform:translate(6.44%,4.34%)}41%{transform:translate(7%,4%)}42.12%{transform:translate(7.56%,4.34%)}43.25%{transform:translate(9.03%,5.25%)}44.38%{transform:translate(11.11%,6.53%)}45.5%{transform:translate(13.5%,8%)}46.62%{transform:translate(15.89%,9.47%)}47.75%{transform:translate(17.97%,10.75%)}48.88%{transform:translate(19.44%,11.66%)}50%{transform:translate(20%,12%)}56%{transform:translate(20%,12%)}56.88%{transform:translate(20.17%,11.74%)}57.75%{transform:translate(20.62%,11.06%)}58.62%{transform:translate(21.27%,10.1%)}59.5%{transform:translate(22%,9%)}60.38%{transform:translate(22.73%,7.9%)}61.25%{transform:translate(23.38%,6.94%)}62.12%{transform:translate(23.83%,6.26%)}63%{transform:translate(24%,6%)}63.88%{transform:translate(24.09%,6.26%)}64.75%{transform:translate(24.31%,6.94%)}65.62%{transform:translate(24.63%,7.9%)}66.5%{transform:translate(25%,9%)}67.38%{transform:translate(25.37%,10.1%)}68.25%{transform:translate(25.69%,11.06%)}69.12%{transform:translate(25.91%,11.74%)}70%{transform:translate(26%,12%)}95%{transform:translate(26%,12%);opacity:1}100%{transform:translate(26%,12%);opacity:0}}
+@keyframes ckD1{0%{opacity:1}18.8%{opacity:1}19.6%{opacity:0}100%{opacity:0}}
+@keyframes ckD2{0%{opacity:0}17.2%{opacity:0}18.8%{opacity:1}41.8%{opacity:1}42.6%{opacity:0}100%{opacity:0}}
+@keyframes ckD3{0%{opacity:0}40.2%{opacity:0}41.8%{opacity:1}100%{opacity:1}}
+@keyframes ckDanceShadow{0%{transform:translate(-28%,0%);opacity:0}2%{transform:translate(-28%,0%);opacity:1}10%{transform:translate(-28%,0%)}12%{transform:translate(-27.05%,0%)}14%{transform:translate(-24.56%,0%)}16%{transform:translate(-21.04%,0%)}18%{transform:translate(-17%,0%)}20%{transform:translate(-12.96%,0%)}22%{transform:translate(-9.44%,0%)}24%{transform:translate(-6.95%,0%)}26%{transform:translate(-6%,0%)}32%{transform:translate(-6%,0%)}34.25%{transform:translate(-4.88%,0%)}36.5%{transform:translate(-1.94%,0%)}38.75%{transform:translate(2.23%,0%)}41%{transform:translate(7%,0%)}43.25%{transform:translate(11.77%,0%)}45.5%{transform:translate(15.94%,0%)}47.75%{transform:translate(18.88%,0%)}50%{transform:translate(20%,0%)}56%{transform:translate(20%,0%)}57.75%{transform:translate(20.26%,0%)}59.5%{transform:translate(20.94%,0%)}61.25%{transform:translate(21.9%,0%)}63%{transform:translate(23%,0%)}64.75%{transform:translate(24.1%,0%)}66.5%{transform:translate(25.06%,0%)}68.25%{transform:translate(25.74%,0%)}70%{transform:translate(26%,0%)}95%{transform:translate(26%,0%);opacity:1}100%{transform:translate(26%,0%);opacity:0}}
+@keyframes ckPick{0%{transform:translate(-23%,12%);opacity:0}2%{transform:translate(-23%,12%);opacity:1}34%{transform:translate(-23%,12%)}36.25%{transform:translate(-21.02%,12%)}38.5%{transform:translate(-15.81%,12%)}40.75%{transform:translate(-8.45%,12%)}43%{transform:translate(0%,12%)}45.25%{transform:translate(8.45%,12%)}47.5%{transform:translate(15.81%,12%)}49.75%{transform:translate(21.02%,12%)}52%{transform:translate(23%,12%)}95%{transform:translate(23%,12%);opacity:1}100%{transform:translate(23%,12%);opacity:0}}
